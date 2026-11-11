@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial scale=1.0">
+    <title>Stella's Personal Project · Gacha Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel=""stylesheet">
+    <style>
+        /*
+        TODO: add pastel colors and animations
+        */
+        body {
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            background: #FFF8E7; /* Cream background */
+            padding: 20px;
+            color: #4A3B4F;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: #FFD6E8; /* Pink background */
+            border: 4px solid #4A3B4F;
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .input-group{
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GACHA PLANNER</h1>
+        <span class="tag">Stella's Personal Project</span>
+    </div>
+    
+    <div class="input-group">
+        <label>1. Primogems: </label>
+        <input type="number" id="primoInput" placeholder="e.g. 4800">
+    </div>
+
+    <div class="input-group">
+        <label>2. Current Pity: </label>
+        <input type="number" id="pityInput" placeholder="0">
+    </div>
+
+    <div class="input-group">
+        <label>3. CR Counter: </label>
+        <input type="number" id="crInput" placeholder="1">
+    </div>
+
+    <div class="input-group">
+        <label>4. Guarantee Status: </label>
+        <select id="guaranteeInput">
+            <option value="0">50/50</option>
+            <option value="1">Guaranteed</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>5. Target: </label>
+        <select id="targetInput">
+            <option value="standard">Standard 5-Star</option>
+            <option value="featured">Featured 5-Star</option>
+            <option value="weapon">Weapon</option>
+        </select>
+    </div>
+
+    <button class="btn" onclick="calculate()">Calculate Odds</button>
+
+    <div class="output-box" id="outputBox">
+        // TODO: Output here
+        <br><br>
+        // Figure out math first nooooo
+        <br>
+        // Probably have to use the survival function and expected value stuff..
+    </div>
+
+    <script>
+        // TADAAAA
+        // Probability Engine which i have not implemented yet
+        function calculate() {
+            const primo = document.getElementById('primoInput').value;
+            const pity = document.getElementById('pityInput').value;
+            const target = document.getElementById('targetInput').value;
+            const output = document.getElementById('outputBox').value;
+
+            if (primo === "" || pity === "") {
+                output.innerHTML = "ERROR: Please fill in the inputs!";
+            } else {
+                output.innerHTML = `
+                Primogems: ${primo}
+                Pity: ${pity}
+                Target: ${target}
+
+                <br><br>
+                Real calculation here: blahblahblah
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
