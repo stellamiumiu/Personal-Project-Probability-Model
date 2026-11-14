@@ -1,110 +1,228 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stella's Personal Project · Gacha Planner</title>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel=""stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
-        /*
-        TODO: add pastel colors and animations
-        */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Press Start 2P', 'Courier New', monospace;
-            background: #FFF8E7; /* Cream background */
+            background: #FFF8E7; 
+            min-height: 100vh;
+            display: flex; 
+            justify-content: center;
+            align-items: center;
             padding: 20px;
             color: #4A3B4F;
-            display: flex;
-            justify-content: center;
         }
-
-        .container {
-            background: #FFD6E8; /* Pink background */
-            border: 4px solid #4A3B4F;
-            padding: 20px;
-            max-width: 600px;
+        .card {
+            max-width: 640px;
             width: 100%;
+            background: #FFD6E8;
+            border-radius: 20px;
+            padding: 24px 20px 32px;
+            border: 4px solid #4A3B4F;
+            box-shadow: 8px 8px 0 #E8A4C9;
         }
-
-        h1 {
-            font-size: 16px;
-            text-align: center;
-            margin-bottom: 20px;
+        .header {
+            border-bottom: 4px solid #4A3B4F;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
         }
-
-        .input-group{
-            margin-bottom: 15px;
+        .header h1 {
+            font-size: 18px; 
+            text-transform: uppercase;
+        }
+        .tag {
+            font-size: 8px;
+            display: block;
+            margin-top: 8px;
+            color: #7A6B8A;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 8px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 2px solid #4A3B4F;
+            background: #FFF8E7;
+            font-size: 10px;
+            font-family: 'Press Start 2P', monospace;
+            box-shadow: 4px 4px 0 #E8A4C9;
+            outline: none;
+        }
+        .btn {
+            width: 100%; 
+            padding: 12px; 
+            background: #4A3B4F; 
+            color: #FFD6E8; 
+            font-family: 'Press Start 2P', monospace;
+            border: 2px solid #4A3B4F;
+            box-shadow: 4px 4px 0 #E8A4C9;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .output-box {
+            margin-top: 20px; 
+            padding: 15px;
+            border: 2px dashed #4A3B4F;
+            background: #FFF8E7;
+            font-size: 10px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            border-radius: 8px;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>GACHA PLANNER</h1>
-        <span class="tag">Stella's Personal Project</span>
-    </div>
-    
-    <div class="input-group">
-        <label>1. Primogems: </label>
-        <input type="number" id="primoInput" placeholder="e.g. 4800">
-    </div>
+    <div class="card">
+        <div class="header">
+            <h1>GACHA PLANNER</h1>
+            <span class="tag">Stella's Personal Project</span>
+        </div>
+        
+        <div class="input-group">
+            <label>1. Primogems: </label>
+            <input type="number" id="primoInput" placeholder="e.g. 4800" value="4800">
+        </div>
 
-    <div class="input-group">
-        <label>2. Current Pity: </label>
-        <input type="number" id="pityInput" placeholder="0">
-    </div>
+        <div class="input-group">
+            <label>2. Current Pity: </label>
+            <input type="number" id="pityInput" placeholder="0" value="0">
+        </div>
 
-    <div class="input-group">
-        <label>3. CR Counter: </label>
-        <input type="number" id="crInput" placeholder="1">
-    </div>
+        <div class="input-group">
+            <label>3. CR Counter: </label>
+            <input type="number" id="crInput" placeholder="1" value="1">
+        </div>
 
-    <div class="input-group">
-        <label>4. Guarantee Status: </label>
-        <select id="guaranteeInput">
-            <option value="0">50/50</option>
-            <option value="1">Guaranteed</option>
-        </select>
-    </div>
+        <div class="input-group">
+            <label>4. Guarantee Status: </label>
+            <select id="guaranteeInput">
+                <option value="0">50/50</option>
+                <option value="1">Guaranteed</option>
+            </select>
+        </div>
 
-    <div class="input-group">
-        <label>5. Target: </label>
-        <select id="targetInput">
-            <option value="standard">Standard 5-Star</option>
-            <option value="featured">Featured 5-Star</option>
-            <option value="weapon">Weapon</option>
-        </select>
-    </div>
+        <div class="input-group">
+            <label>5. Target: </label>
+            <select id="targetInput">
+                <option value="standard">Standard 5-Star</option>
+                <option value="featured">Featured 5-Star</option>
+                <option value="weapon">Weapon</option>
+            </select>
+        </div>
 
-    <button class="btn" onclick="calculate()">Calculate Odds</button>
+        <button class="btn" onclick="calculate()">Calculate Odds</button>
 
-    <div class="output-box" id="outputBox">
-        // TODO: Output here
-        <br><br>
-        // Figure out math first nooooo
-        <br>
-        // Probably have to use the survival function and expected value stuff..
+        <div class="output-box" id="outputBox">
+            // TODO: Output here
+            <br><br>
+            // Figure out math first nooooo
+            <br>
+            // Probably have to use the survival function and expected value stuff..
+        </div>
     </div>
 
     <script>
         // TADAAAA
         // Probability Engine which i have not implemented yet
-        function calculate() {
-            const primo = document.getElementById('primoInput').value;
-            const pity = document.getElementById('pityInput').value;
-            const target = document.getElementById('targetInput').value;
-            const output = document.getElementById('outputBox').value;
+        // and which I am now implementinggg
 
-            if (primo === "" || pity === "") {
-                output.innerHTML = "ERROR: Please fill in the inputs!";
-            } else {
-                output.innerHTML = `
-                Primogems: ${primo}
-                Pity: ${pity}
-                Target: ${target}
+        // 1. PRIMOGEMS FORMULA
+        function calculateWishes(primogems){
+            return Math.floor(primogems / 160); // 1 wish = 160 primogems
+        }
 
-                <br><br>
-                Real calculation here: blahblahblah
-                `;
+        // 2. HAZARD FUNCTION
+        function getHazardRate(pullNum, type) {
+            if (type === 'featured' || type === 'standard') {
+                if (pullNum <= 73) return 0.006; // before soft pity
+                if (pullNum <= 89) return 0.006 + 0.0625 * (pullNum - 73); // before hard pity
+                return 1.0; // after hard pity
             }
+
+            if (type === 'weapon') {
+                if (pullNum <= 62) return 0.007;
+                if (pullNum <= 79) return 0.007 + 0.06 * (pullNum - 62);
+                return 1.0;
+            }
+            return 0;
+        }
+
+        // 3. SURVIVAL FUNCTION + CDF
+            // S(n) = probability of not getting 5-star after n pulls
+            // F(n) = 1 - S(n)
+        function getCumulativeSuccess(pulls, type, currentPity) {
+            if (pulls <= 0) return 0;
+            let survival = 1.0;
+            let maxPulls = (type === 'weapon') ? 80 : 90;
+
+            // start from current pity + 1
+            let limit = Math.min(pulls, maxPulls - currentPity);
+
+            for (let i = 1; i <= limit; i++) {
+                let actualPullNum = currentPity + i;
+                let rate = getHazardRate(actualPullNum, type);
+                survival *= (1 - rate);
+            }
+            return 1 - survival; // F(n)
+        }
+
+        // 4. EXPECTED VALUE
+        function getExpectedPulls(type) {
+            let survival = 1.0;
+            let ev = 0;
+            let maxPulls = (type === 'weapon') ? 80 : 90;
+
+            for (let k = 0; k < maxPulls; k++) {
+                ev += survival;
+                let rate = getHazardRate(k + 1, type);
+                survival *= (1 - rate);
+            }
+            return ev;
+        }
+
+        // 5. MAIN CALCULATOR
+        function calculate() {
+            // get inputs
+            const primo = parseInt(document.getElementById('primoInput').value);
+            const pity = parseInt(document.getElementById('pityInput').value);
+            const target = document.getElementById('targetInput').value;
+            const output = document.getElementById('outputBox');
+            
+            if (primo <= 0 || isNaN(primo)) {
+                output.innerHTML = "// ERROR: Need more Primogems!";
+                return;
+            }
+
+            // mathasfjafajs
+            const wishes = calculateWishes(primo);
+            const prob = getCumulativeSuccess(wishes, target, pity) * 100;
+            const expected = getExpectedPulls(target);
+
+            output.innerHTML = `
+                // Wishes available: ${wishes}
+                // Current Pity: ${pity}
+                // Target: ${target}
+                // Probability (CDF): ${prob.toFixed(1)}%
+                // Expected Pulls (EV): ${expected.toFixed(1)}
+            `;
+
+            // Other Things to Implement
+            // 1. CR multiplier
+            // 2. Best / worst case scenarios
+            // 3. Recommendation Engine HARDDD
         }
     </script>
 </body>
