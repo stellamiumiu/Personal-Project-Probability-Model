@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stella's Personal Project · Gacha Wish Machine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #FFF8E7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+        }
+
+        .gif-container {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+        }
+
+        .gif-container img {
+            max-width: 90vw;
+            max-height: 85vh;
+            width: auto;
+            height: auto;
+            image-rendering: pixelated;
+            border-radius: 8px;
+            border: 4px solid #4A3B4F;
+            box-shadow: 8px 8px 0 #E8A4C9;
+        }
+
+
+        .tap-hint {
+            opacity: 0;
+            font-size: 12px;
+            color: #E8A4C9;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: showHint 0.5s ease forwards;
+            animation-delay: 3s;
+            text-shadow: 2px 2px 0 #4A3B4F;
+        }
+
+        @keyframes showHint{
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        @media (max-width: 500px) {
+            .tap-hint { font-size: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <a href="app.html" class="gif-container">
+        <img src="opening.gif" alt="Gacha Wish Machine"
+             onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('afterbegin','<div style=&quot;font-size:12px;color:#4A3B4F;text-align:center;line-height:2;padding:20px;&quot;>GACHA<br>WISH<br>MACHINE</div>');" />
+        <div class="tap-hint">Click to start!</div>
+    </a>
+</body>
+</html>

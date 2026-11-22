@@ -9,9 +9,9 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Press Start 2P', 'Courier New', monospace;
-            background: #FFF8E7; 
+            background: #FFF8E7;
             min-height: 100vh;
-            display: flex; 
+            display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
@@ -32,7 +32,7 @@
             margin-bottom: 16px;
         }
         .header h1 {
-            font-size: 18px; 
+            font-size: 18px;
             text-transform: uppercase;
         }
         .tag {
@@ -62,10 +62,10 @@
             outline: none;
         }
         .btn {
-            width: 100%; 
-            padding: 12px; 
-            background: #4A3B4F; 
-            color: #FFD6E8; 
+            width: 100%;
+            padding: 12px;
+            background: #4A3B4F;
+            color: #FFD6E8;
             font-family: 'Press Start 2P', monospace;
             border: 2px solid #4A3B4F;
             box-shadow: 4px 4px 0 #E8A4C9;
@@ -73,7 +73,7 @@
             margin-top: 10px;
         }
         .output-box {
-            margin-top: 20px; 
+            margin-top: 20px;
             padding: 15px;
             border: 2px dashed #4A3B4F;
             background: #FFF8E7;
@@ -81,6 +81,97 @@
             line-height: 1.8;
             white-space: pre-wrap;
             border-radius: 8px;
+        }
+        /* PHASE 8 ADDITION: Improve the readability of generated results. */
+        .output-box h3 {
+            font-size: 11px;
+            margin: 12px 0 8px;
+            line-height: 1.8;
+        }
+        .output-box p {
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+        .output-box hr {
+            border: 0;
+            border-top: 2px dashed #E8A4C9;
+            margin: 14px 0;
+        }
+        .output-box .section-label {
+            color: #7A6B8A;
+            font-size: 8px;
+        }
+        /* Output styles required by buildRecommendation (match second file) */
+        .output-box .section-title {
+            font-size: 8px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0;
+            color: #7A6B8A;
+            margin-top: 10px;
+            border-bottom: 2px solid #4A3B4F;
+            padding-bottom: 4px;
+        }
+        .output-box .section-title:first-of-type {
+            margin-top: 0;
+        }
+        .output-box .scenario-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin: 8px 0 10px;
+        }
+        .output-box .scenario-item {
+            background: #FFD6E8;
+            border-radius: 8px;
+            padding: 8px 6px;
+            border: 2px solid #4A3B4F;
+            text-align: center;
+            box-shadow: 2px 2px 0 #E8A4C9;
+        }
+        .output-box .scenario-label {
+            font-size: 7px;
+            text-transform: uppercase;
+            color: #7A6B8A;
+            letter-spacing: 0;
+        }
+        .output-box .scenario-value {
+            font-weight: 400;
+            font-size: 12px;
+            color: #4A3B4F;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+        }
+        .output-box .scenario-item.best .scenario-value     { color: #7BC4A6; }
+        .output-box .scenario-item.worst .scenario-value    { color: #FF6B9D; }
+        .output-box .scenario-item.expected .scenario-value { color: #E8A4C9; }
+        .output-box .action-steps {
+            background: #FFD6E8;
+            border-radius: 8px;
+            padding: 10px 12px;
+            border: 2px solid #4A3B4F;
+            margin: 6px 0 4px;
+            box-shadow: 2px 2px 0 #E8A4C9;
+        }
+        .output-box .action-steps ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .output-box .action-steps li {
+            list-style: none;
+            padding: 4px 0;
+            border-bottom: 1px dashed #7A6B8A;
+        }
+        .output-box .action-steps li:last-child {
+            border-bottom: none;
+        }
+        .output-box .action-steps li::before {
+            content: "> ";
+            color: #E8A4C9;
+            font-weight: 400;
+        }
+        @media (max-width: 600px) {
+            .output-box .scenario-box { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -93,17 +184,17 @@
         
         <div class="input-group">
             <label>1. Primogems: </label>
-            <input type="number" id="primoInput" placeholder="e.g. 4800" value="4800">
+            <input type="number" id="primoInput" placeholder="e.g. 4800" value="4800" min="0">
         </div>
 
         <div class="input-group">
             <label>2. Current Pity: </label>
-            <input type="number" id="pityInput" placeholder="0" value="0">
+            <input type="number" id="pityInput" placeholder="0" value="0" min="0">
         </div>
 
         <div class="input-group">
             <label>3. CR Counter: </label>
-            <input type="number" id="crInput" placeholder="1" value="1">
+            <input type="number" id="crInput" placeholder="1" value="1" min="0" max="3">
         </div>
 
         <div class="input-group">
@@ -148,13 +239,17 @@
         function getHazardRate(pullNum, type) {
             if (type === 'featured' || type === 'standard') {
                 if (pullNum <= 73) return 0.006; // before soft pity
-                if (pullNum <= 89) return 0.006 + 0.0625 * (pullNum - 73); // before hard pity
+                if (pullNum <= 89) {
+                    return 0.006 + 0.0625 * (pullNum - 73);
+                }
                 return 1.0; // after hard pity
             }
 
             if (type === 'weapon') {
                 if (pullNum <= 62) return 0.007;
-                if (pullNum <= 79) return 0.007 + 0.06 * (pullNum - 62);
+                if (pullNum <= 79) {
+                    return 0.007 + 0.06 * (pullNum - 62);
+                }
                 return 1.0;
             }
             return 0;
@@ -193,36 +288,313 @@
             return ev;
         }
 
-        // 5. MAIN CALCULATOR
+        function getExpectedPullsFrom(pity, type) { // accounts for existing pity
+            let maxPulls = (type === 'weapon') ? 80 : 90;
+            let remainingPulls = maxPulls - pity;
+            let survival = 1.0;
+            let expectedPulls = 0;
+
+            for (let i = 1; i <= remainingPulls; i++) {
+                // add the probability of still needing this pull
+                expectedPulls += survival;
+
+                // update survival probability
+                let actualPullNum = pity + i;
+                let rate = getHazardRate(actualPullNum, type);
+                survival *= (1 - rate);
+            }
+            return expectedPulls;
+        }
+
+        // 5. BEST / EXPECTED / WORST CASE SCENARIOS 
+        function generateScenarios(pity, type, guaranteed) {
+            let maxPulls = (type === 'weapon') ? 80 : 90;
+
+            // Pulls remaining until the next 5-star
+            let remainingPulls = maxPulls - pity;
+
+            // BEST CASE
+            // Obtains a 5-star on the next pull
+            let bestCase = 1;
+
+            // EXPECTED CASE
+            // Basically expected pulls
+            let expectedCase = getExpectedPullsFrom(pity, type);
+
+            // WORST CASE
+            // Reaches hard pity
+            let worstCase = remainingPulls;
+
+            // If the target is a featured character and the player is not guaranteed, they may lose the 50/50.
+            if (type === 'featured' && !guaranteed) {
+                // remember 2nd pity starts from 0 again
+                let expectedSecond = getExpectedPulls(type);
+
+                // 50% probability of losing the first 50/50
+                expectedCase += 0.5 * expectedSecond;
+
+                // Worst case includes 2 hard-pity cycles
+                worstCase += maxPulls;
+            }
+
+            return {
+                bestCase: bestCase,
+                expectedCase: expectedCase,
+                worstCase: worstCase
+            };
+        }
+
+        // 6. PERSONALIZED ACTION PLAN AHHH
+        function buildRecommendation(wishes, pity, crCounter, guaranteed, target, prob, scenarios) {
+            // hehehe i like formatting it this way
+            const SOFT_PITY_5   = 74;
+            const HARD_PITY_5   = 90;
+            const SOFT_PITY_W   = 63;
+            const HARD_PITY_W   = 80;
+            const GEMS_PER_WISH = 160;
+
+            // Accept either a single target string or an array of targets,
+            // so multi-target output matches the reference build.
+            const targets = Array.isArray(target) ? target.slice() : [target];
+
+            const featuredTargets = targets.filter(t => t === 'featured');
+            const standardTargets = targets.filter(t => t === 'standard');
+            const fourStarTargets = targets.filter(t => t === 'fourstar');
+            const weaponTargets   = targets.filter(t => t === 'weapon');
+            const hasFeatured     = featuredTargets.length > 0;
+
+            const cr        = crCounter;
+            const guarantee = guaranteed ? 1 : 0;
+            const probPct   = prob;
+            const totalExp  = scenarios.expectedCase;
+            const bestCase  = scenarios.bestCase;
+            const worstCase = scenarios.worstCase;
+
+            const html = [];
+
+            // Status
+            html.push('<div class="section-title">Status</div>');
+            if (hasFeatured) {
+                html.push(
+                    `<p><strong>${wishes}</strong> wishes · ` +
+                    `<strong>${pity}</strong> pity · CR:<strong>${cr}</strong> · ` +
+                    `${guarantee === 1 ? 'On' : 'Off'}</p>`
+                );
+            } else {
+                html.push(
+                    `<p><strong>${wishes}</strong> wishes · ` +
+                    `<strong>${pity}</strong> pity</p>`
+                );
+            }
+
+            // Outcomes
+            html.push('<div class="section-title">Outcomes</div>');
+            html.push('<div class="scenario-box">');
+            html.push(`
+                <div class="scenario-item best">
+                    <div class="scenario-label">Best</div>
+                    <div class="scenario-value">~${Math.floor(bestCase)}</div>
+                    <div style="font-size:7px;color:#7A6B8A;">Everything first pull</div>
+                </div>
+                <div class="scenario-item expected">
+                    <div class="scenario-label">Expected</div>
+                    <div class="scenario-value">~${Math.round(totalExp)}</div>
+                    <div style="font-size:7px;color:#7A6B8A;">Average</div>
+                </div>
+                <div class="scenario-item worst">
+                    <div class="scenario-label">Worst</div>
+                    <div class="scenario-value">~${worstCase}</div>
+                    <div style="font-size:7px;color:#7A6B8A;">Hard pity all</div>
+                </div>
+            `);
+            html.push('</div>');
+
+            // Odds
+            let probColor, probText;
+            if (probPct >= 90)      { probText = 'Great odds. Almost guaranteed!';    probColor = '#7BC4A6'; }
+            else if (probPct >= 70) { probText = 'Good odds. Likely to succeed.';     probColor = '#E8A4C9'; }
+            else if (probPct >= 50) { probText = 'Coin flip. Save more if you care.'; probColor = '#FFD93D'; }
+            else if (probPct >= 30) { probText = 'Low. Do not count on it.';          probColor = '#FFD93D'; }
+            else                    { probText = 'Too low. Wait and save up.';        probColor = '#FF6B9D'; }
+
+            html.push('<div class="section-title">Odds</div>');
+            html.push(`<p style="color:${probColor};font-weight:400;">${probPct.toFixed(1)}% chance</p>`);
+            html.push(`<p>${probText}</p>`);
+
+            // Plan
+            const canReachSoftPity = (pity + wishes) >= SOFT_PITY_5;
+            const atHighPity       = pity >= 55;
+            const crGuaranteed     = hasFeatured && cr === 3;
+            const crPossible       = hasFeatured && cr === 2;
+            const isGuaranteed     = hasFeatured && guarantee === 1;
+            const shortToSoftPity  = Math.max(0, SOFT_PITY_5 - pity);
+            const gemsToSoftPity   = shortToSoftPity * GEMS_PER_WISH;
+            const pullsShort       = Math.max(0, Math.ceil(totalExp - wishes));
+            const gemsShort        = pullsShort * GEMS_PER_WISH;
+
+            html.push('<div class="section-title">Plan</div>');
+            html.push('<div class="action-steps"><ul>');
+
+            if (wishes === 0) {
+                html.push('<li><strong>No wishes yet.</strong> Save at least 160 primogems for one pull before doing anything.</li>');
+                html.push('<li>You need <strong>1 wish</strong> minimum to start, or <strong>74 wishes</strong> for soft pity.</li>');
+            } else if (crGuaranteed && isGuaranteed) {
+                html.push('<li><strong>Pull now.</strong> CR=3 + guarantee = 100% featured on your next 5★.</li>');
+                html.push('<li>Pull <strong>1× at a time</strong> and stop the instant you see a 5★.</li>');
+                html.push(`<li>Expected spend: <strong>~${Math.round(totalExp)}</strong> wishes. Worst case: <strong>~${worstCase}</strong>.</li>`);
+            } else if (crGuaranteed) {
+                html.push('<li><strong>Pull now.</strong> CR=3 means your next 50/50 is a guaranteed win.</li>');
+                html.push('<li>Pull <strong>1× at a time</strong> and stop when you get the featured 5★.</li>');
+                html.push(`<li>Expected spend: <strong>~${Math.round(totalExp)}</strong> wishes. Worst case: <strong>~${worstCase}</strong>.</li>`);
+            } else if (isGuaranteed) {
+                html.push('<li><strong>Pull.</strong> You are on guarantee — your next 5★ is the featured one.</li>');
+                html.push(`<li>Best time to pull is <strong>pity ≥ ${SOFT_PITY_5}</strong>. You are at <strong>${pity}</strong>.</li>`);
+                if (pity < SOFT_PITY_5) {
+                    html.push(`<li>Wait for <strong>${shortToSoftPity} more pulls</strong> (${gemsToSoftPity} primogems) to hit soft pity, then pull 1× at a time.</li>`);
+                } else {
+                    html.push('<li>You are already in soft pity. Pull 1× at a time and stop on the first 5★.</li>');
+                }
+                html.push(`<li>Expected: <strong>~${Math.round(totalExp)}</strong> · Worst: <strong>~${worstCase}</strong>.</li>`);
+            } else if (crPossible && canReachSoftPity) {
+                html.push('<li><strong>Pull, but with a stop-loss.</strong> CR=2 slightly raises your featured odds.</li>');
+                const stopAt = Math.min(HARD_PITY_5, pity + wishes);
+                html.push(`<li>Set your hard stop at <strong>${stopAt}</strong> pity (${(stopAt - pity) * GEMS_PER_WISH} primogems from now).</li>`);
+                html.push('<li>If you <strong>lose the 50/50</strong>, stop immediately — your next 5★ is guaranteed and pity carries over.</li>');
+                html.push(`<li>All-target chance as configured: <strong>${probPct.toFixed(1)}%</strong>.</li>`);
+            } else if (canReachSoftPity) {
+                html.push('<li><strong>Pull, but set a limit.</strong> You can reach soft pity, but you are on a 50/50.</li>');
+                html.push(`<li>Hard stop: <strong>${Math.min(80, pity + wishes)}</strong> pity.</li>`);
+                html.push('<li>Lose the 50/50? Stop. Your next 5★ will be guaranteed — pity carries over to the next banner.</li>');
+                html.push(`<li>Expected spend: <strong>~${Math.round(totalExp)}</strong> wishes.</li>`);
+            } else if (atHighPity) {
+                html.push('<li><strong>Close to soft pity.</strong> You are at high pity but can\'t reach 74 yet.</li>');
+                if (wishes >= shortToSoftPity) {
+                    html.push(`<li>You can reach soft pity. Pull up to <strong>${Math.min(HARD_PITY_5, pity + wishes)}</strong> or stop on the first 5★.</li>`);
+                } else {
+                    html.push(`<li>Short by <strong>${shortToSoftPity - wishes} wishes</strong> (${(shortToSoftPity - wishes) * GEMS_PER_WISH} primogems). Pull what you have — pity carries over.</li>`);
+                }
+                html.push('<li>Always pull <strong>1× at a time</strong> at high pity.</li>');
+            } else {
+                html.push(`<li><strong>Wait and save.</strong> You need <strong>${shortToSoftPity} more wishes</strong> to reach soft pity (${gemsToSoftPity} primogems).</li>`);
+                html.push(`<li>Current odds: <strong>${probPct.toFixed(1)}%</strong>. Not worth pulling yet.</li>`);
+                html.push('<li>Save for the next banner — <strong>pity carries over</strong> between character banners.</li>');
+                if (gemsShort > 0) {
+                    html.push(`<li>To reach the expected outcome (~${Math.round(totalExp)} pulls), save <strong>${gemsShort.toLocaleString()}</strong> more primogems.</li>`);
+                }
+            }
+
+            // Advice
+            if (wishes >= 10 && pity >= SOFT_PITY_5) {
+                html.push('<li><strong>Use 1× pulls</strong> — you are at high pity, so 10× wastes wishes if you hit early.</li>');
+            } else if (wishes >= 10) {
+                html.push('<li><strong>Use 10× pulls</strong> — same odds as 1×, just faster.</li>');
+            } else if (wishes > 0) {
+                html.push(`<li><strong>Use 1× pulls</strong> — you only have ${wishes} wish${wishes === 1 ? '' : 'es'}.</li>`);
+            }
+
+            // Reminders
+            if (featuredTargets.length > 0) {
+                html.push(`<li><strong>${featuredTargets.length} featured 5★</strong> target${featuredTargets.length === 1 ? '' : 's'} — 50/50 rules apply unless guaranteed.</li>`);
+            }
+            if (standardTargets.length > 0) {
+                html.push(`<li><strong>${standardTargets.length} standard 5★</strong> target${standardTargets.length === 1 ? '' : 's'} — available on any banner, but no 50/50 protection.</li>`);
+            }
+            if (fourStarTargets.length > 0) {
+                html.push(`<li><strong>${fourStarTargets.length} 4★</strong> target${fourStarTargets.length === 1 ? '' : 's'} — 4★ pity is <strong>10 pulls</strong>. Sniping one costs far less.</li>`);
+            }
+            if (weaponTargets.length > 0) {
+                html.push(`<li><strong>${weaponTargets.length} weapon</strong> target${weaponTargets.length === 1 ? '' : 's'} — weapon banner has its own pity (soft ${SOFT_PITY_W}, hard ${HARD_PITY_W}).</li>`);
+            }
+
+            // When theres multiple targets
+            if (targets.length > 1) {
+                html.push(`<li><strong>${targets.length} targets stacked.</strong> All-target chance is <strong>${probPct.toFixed(1)}%</strong>. Getting one does not mean you get them all.</li>`);
+                html.push('<li><strong>Pick your single highest-priority target</strong> and plan around it first.</li>');
+            }
+
+            html.push('<li>Reminder: pity and guarantee <strong>carry over</strong> between banners of the same type — nothing is wasted by waiting.</li>');
+
+            html.push('</ul></div>');
+
+            // Verdict
+            html.push('<div class="section-title">Verdict</div>');
+            let verdict;
+            if (crGuaranteed || isGuaranteed || (crPossible && canReachSoftPity)) {
+                verdict = 'Pull now!';
+            } else if (canReachSoftPity || atHighPity) {
+                verdict = 'Pull, but set a limit.';
+            } else {
+                verdict = 'Wait. Save up.';
+            }
+            html.push(`<p><strong>${verdict}</strong></p>`);
+            html.push(`<p>Expected: ~${Math.round(totalExp)} · Chance: ${probPct.toFixed(1)}% · Worst: ~${worstCase}</p>`);
+
+            return html.join('');
+        }
+
+        // 7. MAIN CALCULATOR
         function calculate() {
             // get inputs
-            const primo = parseInt(document.getElementById('primoInput').value);
-            const pity = parseInt(document.getElementById('pityInput').value);
+            const primo = Number(document.getElementById('primoInput').value);
+            const pity = Number(document.getElementById('pityInput').value);
+            const crCounter = Number(document.getElementById('crInput').value);
             const target = document.getElementById('targetInput').value;
+            const guaranteed =
+                Number(document.getElementById('guaranteeInput').value) === 1;
             const output = document.getElementById('outputBox');
-            
-            if (primo <= 0 || isNaN(primo)) {
-                output.innerHTML = "// ERROR: Need more Primogems!";
+
+            if (!Number.isFinite(primo) || primo < 0) {
+                output.innerHTML = "// ERROR: Please enter valid Primogems.";
                 return;
             }
 
-            // mathasfjafajs
+            let maxPulls = (target === 'weapon') ? 80 : 90;
+            if (!Number.isInteger(pity) || pity < 0 || pity >= maxPulls) {
+                output.innerHTML = "// ERROR: Please enter a valid pity value.";
+                return;
+            }
+
+            if (!Number.isInteger(crCounter) || crCounter < 0 || crCounter > 3) {
+                output.innerHTML = "// ERROR: CR Counter must be between 0 and 3.";
+                return;
+            }
+
+            // Calculate available wishes
             const wishes = calculateWishes(primo);
+
+            // Calculate cumulative probability of obtaining at least one 5-star within the available wishes
             const prob = getCumulativeSuccess(wishes, target, pity) * 100;
+
+            // Calculate expected pulls from zero pity
             const expected = getExpectedPulls(target);
 
+            // Generate Scenarios
+            const scenarios = generateScenarios(
+                pity,
+                target,
+                guaranteed
+            );
+
+            // Personalized Action Plan
+            const actionPlan = buildRecommendation(
+                wishes,
+                pity,
+                crCounter,
+                guaranteed,
+                target,
+                prob,
+                scenarios
+            );
+
+            // RESULTSS — match the reference build: just the recommendation.
             output.innerHTML = `
-                // Wishes available: ${wishes}
-                // Current Pity: ${pity}
-                // Target: ${target}
-                // Probability (CDF): ${prob.toFixed(1)}%
-                // Expected Pulls (EV): ${expected.toFixed(1)}
+                <hr>
+                ${actionPlan}
             `;
 
             // Other Things to Implement
             // 1. CR multiplier
-            // 2. Best / worst case scenarios
-            // 3. Recommendation Engine HARDDD
+            // 2. More advanced recommendation engine
         }
     </script>
 </body>
